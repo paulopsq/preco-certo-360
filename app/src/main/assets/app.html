@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Preço Certo 360</title>
+    <!-- App offline: fontes do sistema, sem Google Fonts -->
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+    </style>
+    <style>
+      :root{
+        --emerald:#0a7c5f; --emerald-dark:#075e47; --emerald-soft:#e3f2ec;
+        --navy:#0a2540; --navy-2:#103a5f; --ink:#12291f; --muted:#5a6f66;
+        --bg:#eef4f1; --surface:#ffffff; --surface-2:#f5faf8; --line:#d8e4de;
+        --red:#d92d20; --red-bg:#fdecea; --amber:#b54708; --amber-dot:#f79009; --amber-bg:#fffaeb;
+        --green:#067647; --green-dot:#12b76a; --green-bg:#ecfdf3;
+        --shadow:0 1px 2px rgba(10,37,64,.06),0 8px 24px -12px rgba(10,37,64,.18);
+        color-scheme:light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --emerald:#2fbf94; --emerald-dark:#2fbf94; --emerald-soft:#123128;
+          --ink:#e7f2ed; --muted:#9db4aa;
+          --bg:#0a1512; --surface:#122019; --surface-2:#0e1a15; --line:#24382f;
+          --red:#f97066; --red-bg:#331714; --amber:#fdb022; --amber-bg:#33270e;
+          --green:#32d583; --green-bg:#0d2b1d;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+          color-scheme:dark;
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.5}
+      h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.2;margin:0}
+      button{font-family:inherit;cursor:pointer}
+      input,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 16px 96px}
+
+      /* ---------- App header ---------- */
+      .appbar{background:var(--navy);color:#fff;padding:18px 0 20px}
+      .appbar .wrap{padding-bottom:0}
+      .brand{display:flex;align-items:center;gap:12px}
+      .brand-mark{width:44px;height:44px;border-radius:12px;background:var(--emerald);display:grid;place-items:center;flex:none}
+      .brand-mark svg{width:26px;height:26px}
+      .brand h1{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+      .brand p{margin:0;font-size:.85rem;color:#bfe3d5;font-weight:600}
+      .hero{margin-top:18px;background:linear-gradient(135deg,#0a7c5f 0%,#0a5c49 55%,#0a2540 130%);border-radius:20px;padding:24px 22px;color:#fff;box-shadow:var(--shadow)}
+      .hero .kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a7ecd2;margin:0 0 8px}
+      .hero h2{font-size:1.65rem;font-weight:800;max-width:22ch}
+      .hero p.sub{margin:8px 0 0;color:#d9f2e7;font-weight:500;max-width:46ch}
+      .hero .count{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+      .hero .count b{font-size:1.05rem}
+
+      /* ---------- Views / nav ---------- */
+      .view{display:none}
+      .view.active{display:block;animation:fade .18s ease}
+      @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+      .view-head{display:flex;align-items:center;gap:12px;margin:22px 0 6px}
+      .back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:.9rem;min-height:40px}
+      .view-head h2{font-size:1.3rem;font-weight:700}
+      .view-sub{color:var(--muted);margin:0 0 18px;font-weight:500}
+
+      .section-title{font-size:1.15rem;font-weight:700;margin:26px 0 14px}
+
+      /* ---------- Tool grid ---------- */
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+      .tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:left;width:100%;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-height:118px;color:var(--ink)}
+      .tool:active{transform:scale(.985)}
+      .tool .ic{width:38px;height:38px;border-radius:10px;background:var(--emerald-soft);display:grid;place-items:center;margin-bottom:8px}
+      .tool .ic svg{width:21px;height:21px;stroke:var(--emerald);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tool b{font-size:1rem;font-family:"Sora",sans-serif}
+      .tool span{color:var(--muted);font-size:.85rem;font-weight:600}
+
+      /* ---------- Forms ---------- */
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+      .card h3{font-size:1.02rem;margin-bottom:14px}
+      .fields{display:grid;gap:14px}
+      @media (min-width:700px){.fields.two{grid-template-columns:1fr 1fr}}
+      label.f{display:block}
+      label.f span{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}
+      label.f small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:4px}
+      .inwrap{display:flex;align-items:center;background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+      .inwrap:focus-within{border-color:var(--emerald)}
+      .inwrap .pfx,.inwrap .sfx{padding:0 10px;color:var(--muted);font-weight:700;font-size:.9rem;flex:none}
+      .inwrap input{flex:1;border:0;background:transparent;padding:11px 4px;outline:none;min-width:0;font-weight:600}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:1rem;min-height:48px}
+      .btn-primary{background:var(--emerald);color:#fff;width:100%}
+      .btn-primary:active{background:var(--emerald-dark)}
+      .btn-ghost{background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+      .btn-save{background:var(--navy);color:#fff;width:100%;margin-top:12px}
+      @media (prefers-color-scheme: dark){.btn-save{background:#1d4e79}}
+      .err{display:none;background:var(--red-bg);color:var(--red);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.9rem;margin-top:12px}
+      .err.show{display:block}
+
+      /* ---------- Ajuda dos campos (?) e Conceitos ---------- */
+      .help-btn{display:inline-grid;place-items:center;width:21px;height:21px;min-height:21px;border-radius:50%;border:1.5px solid var(--emerald);background:var(--emerald-soft);color:var(--emerald);font-size:.8rem;font-weight:800;margin-left:7px;vertical-align:2px;padding:0;line-height:1}
+      .help-btn:active{background:var(--emerald);color:#fff}
+      .help-text{display:none;margin-top:8px;background:var(--emerald-soft);border-radius:10px;padding:10px 12px;font-size:.86rem;font-weight:600;color:var(--ink);line-height:1.45}
+      .help-text.open{display:block}
+      .concept{padding:13px 0;border-bottom:1px dashed var(--line)}
+      .concept:first-child{padding-top:2px}
+      .concept:last-child{border-bottom:0;padding-bottom:2px}
+      .concept b{font-family:"Sora",sans-serif;display:block;margin-bottom:2px;font-size:1rem}
+      .concept p{margin:0;color:var(--muted);font-weight:500;font-size:.94rem}
+      .concept p b{display:inline;font-family:inherit;font-size:inherit;color:var(--ink)}
+
+      /* ---------- Results ---------- */
+      .result{display:none;margin-top:16px}
+      .result.show{display:block}
+      .big-price{background:var(--emerald-soft);border-radius:14px;padding:18px;text-align:center;margin-bottom:14px}
+      .big-price span{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald);margin-bottom:2px}
+      .big-price b{font-family:"Sora",sans-serif;font-size:2rem;color:var(--ink)}
+      .big-price small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+      .rows{display:grid;gap:0}
+      .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+      .row:last-child{border-bottom:0}
+      .row span{color:var(--muted);font-weight:600}
+      .row b{font-weight:800;text-align:right}
+      .row b.pos{color:var(--green)} .row b.neg{color:var(--red)}
+
+      /* ---------- Semáforo ---------- */
+      .semaforo{border-radius:14px;padding:16px;margin-top:14px;border:1.5px solid}
+      .semaforo .sf-head{display:flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:700;font-size:1.05rem}
+      .semaforo .dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+      .semaforo p{margin:6px 0 0 28px;color:inherit;font-size:.92rem;font-weight:500;opacity:.85}
+      .semaforo.vermelho{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+      .semaforo.vermelho .dot{background:var(--red)}
+      .semaforo.amarelo{background:var(--amber-bg);border-color:var(--amber-dot);color:var(--amber)}
+      .semaforo.amarelo .dot{background:var(--amber-dot)}
+      .semaforo.verde{background:var(--green-bg);border-color:var(--green-dot);color:var(--green)}
+      .semaforo.verde .dot{background:var(--green-dot)}
+      .sf-legend{display:grid;gap:10px}
+      .sf-legend .item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+      .sf-legend .item:last-child{border-bottom:0}
+      .sf-legend .dot{width:16px;height:16px;border-radius:50%;flex:none;margin-top:3px}
+      .sf-legend b{display:block;font-family:"Sora",sans-serif}
+      .sf-legend span{color:var(--muted);font-size:.9rem;font-weight:500}
+
+      /* ---------- Ingredients ---------- */
+      .ing-row{display:grid;grid-template-columns:1fr;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface-2)}
+      @media (min-width:700px){.ing-row{grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:end}}
+      .ing-row label span{display:block;font-size:.75rem;font-weight:700;margin-bottom:4px;color:var(--muted)}
+      .ing-row input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--surface);font-weight:600}
+      .ing-del{background:var(--red-bg);color:var(--red);border:0;border-radius:8px;padding:9px 12px;font-weight:800;min-height:40px}
+
+      /* ---------- History / indicators ---------- */
+      .empty{border:1.5px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted);background:var(--surface)}
+      .empty b{display:block;color:var(--ink);font-family:"Sora",sans-serif;font-size:1.05rem;margin-bottom:6px}
+      .hist-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+      .hist-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+      .hist-top b{font-family:"Sora",sans-serif;font-size:1rem}
+      .hist-top .tipo{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--emerald);display:block}
+      .hist-top .preco{font-family:"Sora",sans-serif;font-weight:800;font-size:1.15rem;white-space:nowrap}
+      .hist-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.85rem;font-weight:600;margin-top:6px}
+      .pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-top:8px}
+      .pill .dot{width:9px;height:9px;border-radius:50%}
+      .pill.vermelho{background:var(--red-bg);color:var(--red)} .pill.vermelho .dot{background:var(--red)}
+      .pill.amarelo{background:var(--amber-bg);color:var(--amber)} .pill.amarelo .dot{background:var(--amber-dot)}
+      .pill.verde{background:var(--green-bg);color:var(--green)} .pill.verde .dot{background:var(--green-dot)}
+      .hist-actions{display:flex;gap:8px;margin-top:12px}
+      .hist-actions button{flex:1;border-radius:10px;padding:9px;font-weight:800;font-size:.88rem;min-height:40px}
+      .btn-mini{background:var(--emerald-soft);color:var(--emerald);border:0}
+      .btn-del{background:var(--red-bg);color:var(--red);border:0}
+      .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (min-width:760px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+      .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+      .stat span{display:block;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+      .stat b{font-family:"Sora",sans-serif;font-size:1.5rem;display:block;margin-top:4px}
+      .bar-row{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;margin:8px 0;font-size:.9rem;font-weight:700}
+      .bar{height:12px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+      .bar i{display:block;height:100%;border-radius:99px}
+      select.filtro{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px;background:var(--surface-2);font-weight:700;margin-bottom:16px}
+
+      /* ---------- Scenarios table ---------- */
+      .scen{display:grid;gap:12px}
+      @media (min-width:760px){.scen{grid-template-columns:repeat(3,1fr)}}
+      .scen-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surface-2)}
+      .scen-card h4{margin:0 0 4px;font-family:"Sora",sans-serif;font-size:.95rem}
+      .scen-card .p{font-family:"Sora",sans-serif;font-size:1.4rem;font-weight:800}
+
+      /* ---------- Plano ---------- */
+      .plano{background:var(--navy);color:#fff;border-radius:20px;padding:26px 22px;box-shadow:var(--shadow)}
+      .plano .kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7ee2c0;margin:0 0 6px}
+      .plano h3{font-size:1.3rem;color:#fff}
+      .plano .price{font-family:"Sora",sans-serif;font-size:2.2rem;font-weight:800;margin:10px 0 2px}
+      .plano .price small{font-size:1rem;font-weight:600;color:#bcd6ea}
+      .plano ul{margin:14px 0;padding:0;list-style:none;display:grid;gap:8px}
+      .plano li{display:flex;gap:10px;font-weight:600;color:#e3eef7}
+      .plano li svg{width:19px;height:19px;flex:none;stroke:#2fbf94;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+      .plano .note{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;font-size:.92rem;font-weight:600;color:#eaf6f0}
+      .plano .btn{margin-top:16px;background:#fff;color:var(--navy);width:100%}
+      .toast{display:none;margin-top:12px;background:var(--green-bg);color:var(--green);border-radius:10px;padding:11px 14px;font-weight:700;font-size:.92rem}
+      .toast.show{display:block}
+
+      footer{color:var(--muted);text-align:center;font-size:.85rem;font-weight:600;padding:28px 0 8px}
+
+      /* ---------- Bottom nav ---------- */
+      .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+      .tabbar button{flex:1;background:none;border:0;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:800;color:var(--muted);min-height:56px}
+      .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tabbar button.on{color:var(--emerald)}
+      @media (min-width:900px){.tabbar{display:none} .wrap{padding-bottom:40px}}
+    </style>
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="wrap">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c-.8-1-2.6-1.5-5-1.5-3 0-5 1.3-5 3.2 0 4.4 10 2.4 10 6.6 0 1.9-2 3.2-5 3.2-2.4 0-4.2-.6-5-1.6"/></svg>
+          </div>
+          <div>
+            <h1>Preço Certo 360</h1>
+            <p>Seu negócio. Seu preço. Seu lucro.</p>
+          </div>
+        </div>
+        <div class="hero">
+          <p class="kicker">Gestão inteligente de preços</p>
+          <h2>Quanto vale seu trabalho?</h2>
+          <p class="sub">Calcule preços com segurança e conheça seu lucro. Seu preço certo. Seu lucro de verdade.</p>
+          <div class="count"><b id="heroCount">0</b><span id="heroCountLabel">precificações registradas</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ============ INÍCIO ============ -->
+      <section class="view active" id="view-home">
+        <h2 class="section-title">Ferramentas de gestão</h2>
+        <div class="grid">
+          <button class="tool" data-go="produto"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><b>Precificar produto</b><span>Calcule seu preço</span></button>
+          <button class="tool" data-go="servico"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Precificar serviço</b><span>Valor da hora</span></button>
+          <button class="tool" data-go="desconto"><span class="ic"><svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><b>Simular desconto</b><span>Proteja seu lucro</span></button>
+          <button class="tool" data-go="margem"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span><b>Margem de lucro</b><span>Saiba quanto ganha</span></button>
+          <button class="tool" data-go="equilibrio"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M12 6l-5 1 5-1 5 1M7 7l-2.5 6a3.5 3.5 0 0 0 5 0L7 7zM17 7l-2.5 6a3.5 3.5 0 0 0 5 0L17 7z"/></svg></span><b>Ponto de equilíbrio</b><span>Cubra seus custos</span></button>
+          <button class="tool" data-go="metas"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M12 4h8v8"/></svg></span><b>Metas de vendas</b><span>Planeje resultados</span></button>
+          <button class="tool" data-go="historico"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>Minhas precificações</b><span>Histórico de cálculos</span></button>
+          <button class="tool" data-go="indicadores"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><b>Indicadores</b><span>Acompanhe resultados</span></button>
+        </div>
+
+        <h2 class="section-title">Mais ferramentas</h2>
+        <div class="grid">
+          <button class="tool" data-go="alimentacao"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM2 11h20M9 7c0-2 3-2 3-4M14 7c0-2 3-2 3-4"/></svg></span><b>Alimentação</b><span>Ficha técnica e custo por receita</span></button>
+          <button class="tool" data-go="marketplace"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg></span><b>Marketplace</b><span>Simule as taxas de venda</span></button>
+          <button class="tool" data-go="simulacoes"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 7h13M8 12h13M8 17h13M3.5 7h.01M3.5 12h.01M3.5 17h.01"/></svg></span><b>Simulações</b><span>Compare cenários de preço</span></button>
+          <button class="tool" data-go="relatorios"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6"/></svg></span><b>Relatórios</b><span>Baixe e salve em PDF</span></button>
+          <button class="tool" data-go="conceitos"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8M12 17.5h.01"/><circle cx="12" cy="12" r="9.2"/></svg></span><b>Conceitos</b><span>Entenda cada termo, sem economês</span></button>
+        </div>
+
+        <h2 class="section-title">Semáforo da lucratividade</h2>
+        <div class="card">
+          <p style="margin:0 0 6px;color:var(--muted);font-weight:600">Diagnóstico automático do seu preço, calculado na hora a partir dos seus custos e da margem desejada — matemática pura, sem achismo.</p>
+          <div class="sf-legend">
+            <div class="item"><span class="dot" style="background:var(--red)"></span><div><b>Preço deficitário</b><span>Venda abaixo dos custos. Cada venda aumenta o prejuízo.</span></div></div>
+            <div class="item"><span class="dot" style="background:var(--amber-dot)"></span><div><b>Preço de atenção</b><span>Há lucro, mas inferior à margem desejada.</span></div></div>
+            <div class="item"><span class="dot" style="background:var(--green-dot)"></span><div><b>Preço adequado</b><span>Margem desejada alcançada. Preço saudável.</span></div></div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Plano</h2>
+        <div class="plano">
+          <p class="kicker">Preço Certo 360 Profissional</p>
+          <h3>Todas as ferramentas, sem limite</h3>
+          <div class="price">R$ 9,90 <small>/mês</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Precificação de produtos, serviços e alimentação</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Marketplace, descontos, margem e markup</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Ponto de equilíbrio, metas e simulações de cenários</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Histórico, indicadores e relatórios</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Semáforo da lucratividade em cada cálculo</li>
+          </ul>
+          <div class="note">Nesta versão, todas as ferramentas já estão liberadas para você usar e testar à vontade — nenhum cálculo fica bloqueado por pagamento.</div>
+          <button class="btn" id="btnPlano" type="button">Quero o plano de R$ 9,90/mês</button>
+          <div class="toast" id="planoToast">Perfeito! As assinaturas serão abertas em breve. Enquanto isso, continue usando todas as ferramentas sem nenhum bloqueio.</div>
+        </div>
+
+        <footer>Preço Certo 360 — Seu preço certo. Seu lucro de verdade.<br>Sem login, sem anúncios. Seus cálculos ficam neste aparelho.</footer>
+      </section>
+
+      <!-- ============ PRODUTO ============ -->
+      <section class="view" id="view-produto">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Precificar produto</h2></div>
+        <p class="view-sub">Formação do preço de venda a partir dos custos, percentuais e da margem de lucro desejada.</p>
+        <div class="card">
+          <h3>Dados do produto</h3>
+          <div class="fields">
+            <label class="f"><span>Nome do produto</span><div class="inwrap"><input id="p-nome" type="text" placeholder="Ex.: Bolo de pote, Caneca personalizada" /></div></label>
+            <div class="fields two">
+              <label class="f"><span>Custo do produto</span><div class="inwrap"><span class="pfx">R$</span><input id="p-custo" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Compra ou produção de 1 unidade, já com embalagem e demais custos diretos.</small></label>
+              <label class="f"><span>Margem de lucro desejada</span><div class="inwrap"><input id="p-margem" type="text" inputmode="decimal" placeholder="20" /><span class="sfx">%</span></div><small>Percentual do preço de venda que será o seu lucro.</small></label>
+              <label class="f"><span>Impostos sobre a venda</span><div class="inwrap"><input id="p-imposto" type="text" inputmode="decimal" placeholder="0" /><span class="sfx">%</span></div></label>
+              <label class="f"><span>Taxas e comissões</span><div class="inwrap"><input id="p-taxa" type="text" inputmode="decimal" placeholder="0" /><span class="sfx">%</span></div><small>Cartão, marketplace, comissão de vendedor etc.</small></label>
+            </div>
+            <label class="f"><span>Preço que você pratica hoje (opcional)</span><div class="inwrap"><span class="pfx">R$</span><input id="p-praticado" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Preencha para diagnosticar o preço atual no semáforo da lucratividade.</small></label>
+          </div>
+          <div class="err" id="p-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="p-calc" type="button">Calcular preço de venda</button>
+          <div class="result" id="p-result">
+            <div class="big-price"><span>Preço de venda sugerido</span><b id="p-preco">R$ 0,00</b><small id="p-lucro-unit"></small></div>
+            <div class="rows" id="p-rows"></div>
+            <div id="p-semaforo"></div>
+            <button class="btn btn-save" id="p-save" type="button">Salvar nas minhas precificações</button>
+            <div class="toast" id="p-toast">Precificação salva no histórico deste aparelho.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVIÇO ============ -->
+      <section class="view" id="view-servico">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Precificar serviço</h2></div>
+        <p class="view-sub">Descubra quanto vale a sua hora de trabalho e quanto cobrar por cada serviço.</p>
+        <div class="card">
+          <h3>Sua realidade mensal</h3>
+          <div class="fields two">
+            <label class="f"><span>Nome do serviço</span><div class="inwrap"><input id="s-nome" type="text" placeholder="Ex.: Consultoria, Instalação" /></div></label>
+            <label class="f"><span>Quanto você quer ganhar por mês (pró-labore)</span><div class="inwrap"><span class="pfx">R$</span><input id="s-salario" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Custos fixos do negócio por mês</span><div class="inwrap"><span class="pfx">R$</span><input id="s-fixos" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Aluguel, internet, ferramentas, contador etc.</small></label>
+            <label class="f"><span>Dias trabalhados por mês</span><div class="inwrap"><input id="s-dias" type="text" inputmode="numeric" placeholder="22" /></div></label>
+            <label class="f"><span>Horas trabalhadas por dia</span><div class="inwrap"><input id="s-horasdia" type="text" inputmode="decimal" placeholder="8" /></div></label>
+            <label class="f"><span>Horas do serviço a orçar</span><div class="inwrap"><input id="s-horasserv" type="text" inputmode="decimal" placeholder="1" /></div></label>
+            <label class="f"><span>Custos diretos deste serviço</span><div class="inwrap"><span class="pfx">R$</span><input id="s-diretos" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Material, deslocamento etc.</small></label>
+            <label class="f"><span>Margem de lucro desejada</span><div class="inwrap"><input id="s-margem" type="text" inputmode="decimal" placeholder="20" /><span class="sfx">%</span></div></label>
+          </div>
+          <div class="err" id="s-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="s-calc" type="button">Calcular valor da hora</button>
+          <div class="result" id="s-result">
+            <div class="big-price"><span>Seu valor por hora</span><b id="s-valorhora">R$ 0,00</b><small id="s-preco-serv"></small></div>
+            <div class="rows" id="s-rows"></div>
+            <div id="s-semaforo"></div>
+            <button class="btn btn-save" id="s-save" type="button">Salvar nas minhas precificações</button>
+            <div class="toast" id="s-toast">Precificação salva no histórico deste aparelho.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ALIMENTAÇÃO ============ -->
+      <section class="view" id="view-alimentacao">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Alimentação</h2></div>
+        <p class="view-sub">Ficha técnica: monte a receita ingrediente a ingrediente e descubra o custo real de cada porção.</p>
+        <div class="card">
+          <h3>Dados da receita</h3>
+          <div class="fields two">
+            <label class="f"><span>Nome da receita / produto</span><div class="inwrap"><input id="a-nome" type="text" placeholder="Ex.: Bolo de cenoura" /></div></label>
+            <label class="f"><span>Rendimento (porções)</span><div class="inwrap"><input id="a-rendimento" type="text" inputmode="decimal" placeholder="10" /></div></label>
+            <label class="f"><span>Outros custos da receita (gás, energia, embalagem)</span><div class="inwrap"><span class="pfx">R$</span><input id="a-outros" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Margem de lucro desejada</span><div class="inwrap"><input id="a-margem" type="text" inputmode="decimal" placeholder="30" /><span class="sfx">%</span></div></label>
+            <label class="f"><span>Impostos e taxas sobre a venda</span><div class="inwrap"><input id="a-taxa" type="text" inputmode="decimal" placeholder="0" /><span class="sfx">%</span></div></label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Ingredientes</h3>
+          <div id="a-ings"></div>
+          <button class="btn btn-ghost" id="a-add" type="button" style="width:100%">+ Adicionar ingrediente</button>
+          <div class="err" id="a-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="a-calc" type="button">Calcular custo e preço</button>
+          <div class="result" id="a-result">
+            <div class="big-price"><span>Preço de venda sugerido por porção</span><b id="a-preco">R$ 0,00</b><small id="a-custo-porcao"></small></div>
+            <div class="rows" id="a-rows"></div>
+            <div id="a-semaforo"></div>
+            <button class="btn btn-save" id="a-save" type="button">Salvar nas minhas precificações</button>
+            <div class="toast" id="a-toast">Precificação salva no histórico deste aparelho.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MARKETPLACE ============ -->
+      <section class="view" id="view-marketplace">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Marketplace</h2></div>
+        <p class="view-sub">Simule as taxas da plataforma e veja quanto realmente sobra de cada venda — e qual preço anunciar para atingir sua margem.</p>
+        <div class="card">
+          <h3>Dados da venda</h3>
+          <div class="fields two">
+            <label class="f"><span>Nome do produto</span><div class="inwrap"><input id="m-nome" type="text" placeholder="Ex.: Camiseta estampada" /></div></label>
+            <label class="f"><span>Custo do produto</span><div class="inwrap"><span class="pfx">R$</span><input id="m-custo" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Preço anunciado</span><div class="inwrap"><span class="pfx">R$</span><input id="m-preco" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Comissão da plataforma</span><div class="inwrap"><input id="m-comissao" type="text" inputmode="decimal" placeholder="12" /><span class="sfx">%</span></div></label>
+            <label class="f"><span>Taxa fixa por venda</span><div class="inwrap"><span class="pfx">R$</span><input id="m-taxafixa" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Frete pago por você</span><div class="inwrap"><span class="pfx">R$</span><input id="m-frete" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Margem de lucro desejada</span><div class="inwrap"><input id="m-margem" type="text" inputmode="decimal" placeholder="20" /><span class="sfx">%</span></div></label>
+          </div>
+          <div class="err" id="m-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="m-calc" type="button">Simular venda</button>
+          <div class="result" id="m-result">
+            <div class="big-price"><span>Lucro por venda no preço anunciado</span><b id="m-lucro">R$ 0,00</b><small id="m-preco-ideal"></small></div>
+            <div class="rows" id="m-rows"></div>
+            <div id="m-semaforo"></div>
+            <button class="btn btn-save" id="m-save" type="button">Salvar nas minhas precificações</button>
+            <div class="toast" id="m-toast">Precificação salva no histórico deste aparelho.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DESCONTO ============ -->
+      <section class="view" id="view-desconto">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Simular desconto</h2></div>
+        <p class="view-sub">Descubra até onde você pode baixar o preço sem entrar no prejuízo.</p>
+        <div class="card">
+          <h3>Dados da venda</h3>
+          <div class="fields two">
+            <label class="f"><span>Nome do produto ou serviço (opcional)</span><div class="inwrap"><input id="d-nome" type="text" placeholder="Ex.: Produto A" /></div></label>
+            <label class="f"><span>Preço de venda atual</span><div class="inwrap"><span class="pfx">R$</span><input id="d-preco" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Custo total por unidade</span><div class="inwrap"><span class="pfx">R$</span><input id="d-custo" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Produto + impostos + taxas, tudo que sai do seu bolso por venda.</small></label>
+            <label class="f"><span>Desconto que o cliente pediu</span><div class="inwrap"><input id="d-desconto" type="text" inputmode="decimal" placeholder="10" /><span class="sfx">%</span></div></label>
+          </div>
+          <div class="err" id="d-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="d-calc" type="button">Simular desconto</button>
+          <div class="result" id="d-result">
+            <div class="big-price"><span>Desconto máximo sem prejuízo</span><b id="d-max">0%</b><small id="d-max-preco"></small></div>
+            <div class="rows" id="d-rows"></div>
+            <div id="d-semaforo"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MARGEM ============ -->
+      <section class="view" id="view-margem">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Margem de lucro</h2></div>
+        <p class="view-sub">Margem e markup não são a mesma coisa. Informe preço e custo e veja os dois, sem confusão.</p>
+        <div class="card">
+          <h3>Preço × custo</h3>
+          <div class="fields two">
+            <label class="f"><span>Nome do produto ou serviço (opcional)</span><div class="inwrap"><input id="g-nome" type="text" placeholder="Ex.: Produto A" /></div></label>
+            <label class="f"><span>Preço de venda</span><div class="inwrap"><span class="pfx">R$</span><input id="g-preco" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Custo total por unidade</span><div class="inwrap"><span class="pfx">R$</span><input id="g-custo" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Margem desejada (para o semáforo)</span><div class="inwrap"><input id="g-desejada" type="text" inputmode="decimal" placeholder="20" /><span class="sfx">%</span></div></label>
+          </div>
+          <div class="err" id="g-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="g-calc" type="button">Calcular margem e markup</button>
+          <div class="result" id="g-result">
+            <div class="big-price"><span>Margem de lucro</span><b id="g-margem">0%</b><small id="g-lucro"></small></div>
+            <div class="rows" id="g-rows"></div>
+            <div id="g-semaforo"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PONTO DE EQUILÍBRIO ============ -->
+      <section class="view" id="view-equilibrio">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Ponto de equilíbrio</h2></div>
+        <p class="view-sub">Quantas vendas por mês você precisa fazer só para cobrir todos os custos — sem lucro e sem prejuízo.</p>
+        <div class="card">
+          <h3>Dados do negócio</h3>
+          <div class="fields two">
+            <label class="f"><span>Custos fixos por mês</span><div class="inwrap"><span class="pfx">R$</span><input id="e-fixos" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Aluguel, salários, contas, pró-labore — tudo que você paga vendendo ou não.</small></label>
+            <label class="f"><span>Preço de venda por unidade</span><div class="inwrap"><span class="pfx">R$</span><input id="e-preco" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Custo variável por unidade</span><div class="inwrap"><span class="pfx">R$</span><input id="e-variavel" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Produto, embalagem, impostos e taxas de 1 unidade.</small></label>
+          </div>
+          <div class="err" id="e-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="e-calc" type="button">Calcular ponto de equilíbrio</button>
+          <div class="result" id="e-result">
+            <div class="big-price"><span>Vendas mínimas por mês</span><b id="e-unidades">0</b><small id="e-faturamento"></small></div>
+            <div class="rows" id="e-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ METAS ============ -->
+      <section class="view" id="view-metas">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Metas de vendas</h2></div>
+        <p class="view-sub">Defina quanto quer lucrar no mês e descubra o faturamento e o ritmo de vendas necessários.</p>
+        <div class="card">
+          <h3>Sua meta</h3>
+          <div class="fields two">
+            <label class="f"><span>Lucro que você quer no mês</span><div class="inwrap"><span class="pfx">R$</span><input id="t-lucro" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Custos fixos por mês</span><div class="inwrap"><span class="pfx">R$</span><input id="t-fixos" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Preço médio de venda</span><div class="inwrap"><span class="pfx">R$</span><input id="t-preco" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Custo variável médio por venda</span><div class="inwrap"><span class="pfx">R$</span><input id="t-variavel" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Dias de venda no mês</span><div class="inwrap"><input id="t-dias" type="text" inputmode="numeric" placeholder="22" /></div></label>
+          </div>
+          <div class="err" id="t-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="t-calc" type="button">Calcular meta</button>
+          <div class="result" id="t-result">
+            <div class="big-price"><span>Faturamento necessário no mês</span><b id="t-faturamento">R$ 0,00</b><small id="t-vendas"></small></div>
+            <div class="rows" id="t-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SIMULAÇÕES ============ -->
+      <section class="view" id="view-simulacoes">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Simulações</h2></div>
+        <p class="view-sub">Compare até três cenários de preço lado a lado e veja o efeito de cada um no seu lucro.</p>
+        <div class="card">
+          <h3>Base do cálculo</h3>
+          <div class="fields two">
+            <label class="f"><span>Nome do produto ou serviço</span><div class="inwrap"><input id="c-nome" type="text" placeholder="Ex.: Produto A" /></div></label>
+            <label class="f"><span>Custo total por unidade</span><div class="inwrap"><span class="pfx">R$</span><input id="c-custo" type="text" inputmode="decimal" placeholder="0,00" /></div><small>Já incluindo impostos e taxas por unidade.</small></label>
+            <label class="f"><span>Margem desejada (para o semáforo)</span><div class="inwrap"><input id="c-desejada" type="text" inputmode="decimal" placeholder="20" /><span class="sfx">%</span></div></label>
+            <label class="f"><span>Quantidade estimada de vendas no mês</span><div class="inwrap"><input id="c-qtd" type="text" inputmode="numeric" placeholder="100" /></div></label>
+            <label class="f"><span>Preço — Cenário A</span><div class="inwrap"><span class="pfx">R$</span><input id="c-pa" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Preço — Cenário B</span><div class="inwrap"><span class="pfx">R$</span><input id="c-pb" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+            <label class="f"><span>Preço — Cenário C</span><div class="inwrap"><span class="pfx">R$</span><input id="c-pc" type="text" inputmode="decimal" placeholder="0,00" /></div></label>
+          </div>
+          <div class="err" id="c-erro"></div>
+          <div style="height:14px"></div>
+          <button class="btn btn-primary" id="c-calc" type="button">Comparar cenários</button>
+          <div class="result" id="c-result">
+            <div class="scen" id="c-scen"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HISTÓRICO ============ -->
+      <section class="view" id="view-historico">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Minhas precificações</h2></div>
+        <p class="view-sub">Histórico dos cálculos salvos neste aparelho. Toque em "Recalcular" para revisar e atualizar um preço.</p>
+        <select class="filtro" id="h-filtro" aria-label="Filtrar por tipo">
+          <option value="">Todos os tipos</option>
+          <option value="Produto">Produtos</option>
+          <option value="Serviço">Serviços</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Marketplace">Marketplace</option>
+        </select>
+        <div id="h-lista"></div>
+      </section>
+
+      <!-- ============ INDICADORES ============ -->
+      <section class="view" id="view-indicadores">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Indicadores</h2></div>
+        <p class="view-sub">Painel de desempenho das suas precificações salvas.</p>
+        <div id="i-conteudo"></div>
+      </section>
+
+      <!-- ============ RELATÓRIOS ============ -->
+      <section class="view" id="view-relatorios">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Relatórios</h2></div>
+        <p class="view-sub">Gere um relatório com todas as suas precificações salvas e os indicadores. O arquivo abre no navegador — de lá, você salva em PDF pela opção de imprimir/compartilhar.</p>
+        <div class="card">
+          <h3>Relatório completo</h3>
+          <p style="margin:0 0 14px;color:var(--muted);font-weight:600" id="r-resumo">Nenhuma precificação salva ainda.</p>
+          <button class="btn btn-primary" id="r-gerar" type="button">Baixar relatório</button>
+          <div class="toast" id="r-toast">Relatório gerado. Abra o arquivo baixado e use "Imprimir → Salvar como PDF" para ter o PDF.</div>
+        </div>
+      </section>
+
+      <!-- ============ CONCEITOS ============ -->
+      <section class="view" id="view-conceitos">
+        <div class="view-head"><button class="back-btn" data-go="home">← Voltar</button><h2>Conceitos</h2></div>
+        <p class="view-sub">Os termos que aparecem nas ferramentas, explicados em linguagem simples. Nas telas de cálculo, toque no "?" ao lado de cada campo para ver a explicação na hora de preencher.</p>
+        <div class="card">
+          <div class="concept"><b>Custo fixo</b><p>Gasto que você paga todo mês, venda ou não venda: aluguel, internet, contador, salários e o seu pró-labore. Não muda com a quantidade vendida.</p></div>
+          <div class="concept"><b>Custo variável</b><p>Gasto que só aparece quando você vende: matéria-prima, produto, embalagem, impostos e taxas de cada venda. Quanto mais vende, mais ele soma.</p></div>
+          <div class="concept"><b>Custo direto</b><p>Gasto ligado a um produto ou serviço específico — o material de um serviço, o deslocamento até o cliente, os ingredientes de uma receita.</p></div>
+          <div class="concept"><b>Pró-labore</b><p>O "salário" do dono do negócio. Entra nos custos da empresa e é a base para calcular o valor da hora de quem presta serviços.</p></div>
+          <div class="concept"><b>Margem de lucro</b><p>A parte do preço de venda que é lucro: <b>margem = lucro ÷ preço</b>. Exemplo: vendeu por R$ 100 e lucrou R$ 20 → margem de 20%.</p></div>
+          <div class="concept"><b>Markup</b><p>Quanto você acrescenta em cima do custo: <b>markup = lucro ÷ custo</b>. Exemplo: custo de R$ 50 e lucro de R$ 20 → markup de 40%. Não confunda com a margem: os percentuais são diferentes porque a base da conta muda.</p></div>
+          <div class="concept"><b>Margem de contribuição</b><p>O que sobra de cada venda depois de pagar o custo variável: <b>preço − custo variável</b>. É esse valor que paga os custos fixos do mês e, depois disso, vira lucro.</p></div>
+          <div class="concept"><b>Ponto de equilíbrio</b><p>A quantidade mínima de vendas no mês para não ter prejuízo: cobre todos os custos fixos, sem sobrar lucro. Acima dele, você lucra; abaixo, perde dinheiro.</p></div>
+          <div class="concept"><b>Taxas e comissões</b><p>Percentuais e valores que saem de cada venda: imposto, taxa do cartão, comissão de marketplace ou de vendedor. Precisam entrar na conta do preço — senão, saem do seu lucro.</p></div>
+          <div class="concept"><b>Preço mínimo sem prejuízo</b><p>O menor preço que cobre todos os custos, com lucro zero. Abaixo dele, cada venda dá prejuízo.</p></div>
+          <div class="concept"><b>Desconto máximo</b><p>O maior desconto que você pode dar sem entrar no prejuízo. Na prática, é igual à sua margem atual: passou dela, você começa a pagar para vender.</p></div>
+          <div class="concept"><b>Ficha técnica</b><p>A lista de ingredientes e quantidades de uma receita, com o custo de cada um. É assim que se descobre o custo real de cada porção.</p></div>
+          <div class="concept"><b>Food cost</b><p>No ramo de alimentação, é o custo dos ingredientes dividido pelo preço de venda, em percentual. Mostra quanto do preço é só custo de comida.</p></div>
+          <div class="concept"><b>Semáforo da lucratividade</b><p>O diagnóstico automático do Preço Certo 360, calculado a partir dos seus custos e da margem desejada: <b>vermelho</b> = preço deficitário (prejuízo a cada venda); <b>amarelo</b> = preço de atenção (há lucro, mas abaixo do desejado); <b>verde</b> = preço adequado (margem desejada alcançada).</p></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navegação principal">
+      <button data-go="home" class="on" id="tab-home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Início</button>
+      <button data-go="produto" id="tab-produto"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Precificar</button>
+      <button data-go="historico" id="tab-historico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Histórico</button>
+      <button data-go="indicadores" id="tab-indicadores"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Indicadores</button>
+      <button data-go="conceitos" id="tab-conceitos"><svg viewBox="0 0 24 24"><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2c-.8.3-1 .8-1 1.8M12 17.5h.01"/><circle cx="12" cy="12" r="9.2"/></svg>Conceitos</button>
+    </nav>
+
+    <script>
+      "use strict";
+      /* ================= Utilidades ================= */
+      function $(id){ return document.getElementById(id); }
+      function num(id){
+        var el = $(id); if(!el) return 0;
+        var v = String(el.value || "").trim().replace(/\./g, "").replace(",", ".");
+        var n = parseFloat(v);
+        return isNaN(n) ? 0 : n;
+      }
+      function raw(id){ var el = $(id); return el ? String(el.value || "").trim() : ""; }
+      function fmt(v){
+        return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+      function pct(v, casas){
+        return v.toLocaleString("pt-BR", { minimumFractionDigits: casas == null ? 1 : casas, maximumFractionDigits: casas == null ? 1 : casas }) + "%";
+      }
+      function showErr(id, msg){
+        var e = $(id);
+        if(msg){ e.textContent = msg; e.classList.add("show"); } else { e.textContent = ""; e.classList.remove("show"); }
+      }
+      function rowsHtml(pairs){
+        return pairs.map(function(p){
+          return '<div class="row"><span>' + p[0] + '</span><b' + (p[2] ? ' class="' + p[2] + '"' : '') + '>' + p[1] + '</b></div>';
+        }).join("");
+      }
+      function flash(id){
+        var t = $(id); t.classList.add("show");
+        setTimeout(function(){ t.classList.remove("show"); }, 3500);
+      }
+
+      /* ================= Ajuda dos campos ("?") =================
+         Cada campo ganha um botão "?" ao lado do rótulo; ao tocar,
+         abre 1–2 linhas de explicação em linguagem simples.        */
+      var HELP = {
+        "p-nome": "Só para você identificar este cálculo depois, no histórico. Não entra na conta.",
+        "p-custo": "Tudo o que você gasta para ter 1 unidade pronta para vender: compra ou produção, embalagem e demais custos diretos.",
+        "p-margem": "A parte do preço de venda que sobra como lucro. Exemplo: margem de 20% significa que, de cada R$ 100 vendidos, R$ 20 são lucro.",
+        "p-imposto": "Imposto que incide sobre cada venda, como o percentual do Simples Nacional. Se você não souber, deixe 0 por enquanto.",
+        "p-taxa": "Taxas e comissões que saem de cada venda: taxa do cartão, comissão de marketplace ou de vendedor.",
+        "p-praticado": "O preço que você cobra hoje. Preenchendo este campo, o app diagnostica no semáforo se esse preço dá lucro ou prejuízo.",
+        "s-nome": "Só para você identificar este cálculo depois, no histórico. Não entra na conta.",
+        "s-salario": "O pró-labore: o 'salário' que você, dono, quer tirar do negócio todo mês. É a base do cálculo do valor da sua hora.",
+        "s-fixos": "Custos fixos: gastos que existem todo mês, trabalhe você muito ou pouco — aluguel, internet, contador, ferramentas.",
+        "s-dias": "Quantos dias por mês você realmente trabalha prestando serviços.",
+        "s-horasdia": "Horas produtivas por dia: só o tempo em que você está de fato trabalhando para clientes.",
+        "s-horasserv": "Quanto tempo este serviço específico leva para ser feito, do início ao fim.",
+        "s-diretos": "Custos diretos deste serviço: gastos que só existem por causa dele, como material usado e deslocamento.",
+        "s-margem": "A parte do preço que sobra como lucro. Exemplo: margem de 20% significa que, de cada R$ 100 cobrados, R$ 20 são lucro.",
+        "a-nome": "Só para você identificar esta receita depois, no histórico.",
+        "a-rendimento": "Quantas porções a receita rende. O custo total da receita é dividido por esse número para achar o custo de cada porção.",
+        "a-outros": "Custos da receita que não são ingredientes: gás, energia e a embalagem das porções.",
+        "a-margem": "A parte do preço de cada porção que sobra como lucro. Exemplo: margem de 30% significa que, de cada R$ 10 vendidos, R$ 3 são lucro.",
+        "a-taxa": "Impostos e taxas que saem de cada venda, como imposto do Simples e taxa do cartão ou da maquininha.",
+        "m-nome": "Só para você identificar este cálculo depois, no histórico.",
+        "m-custo": "Tudo o que você gasta para ter 1 unidade pronta para vender: compra ou produção, embalagem e demais custos diretos.",
+        "m-preco": "O preço que aparece no anúncio, antes de a plataforma descontar comissão, taxa fixa e frete.",
+        "m-comissao": "Percentual que a plataforma fica de cada venda. Consulte a tabela da sua plataforma (Mercado Livre, Shopee, Amazon etc.).",
+        "m-taxafixa": "Valor fixo cobrado por venda, além da comissão. Algumas plataformas cobram um valor por item vendido.",
+        "m-frete": "Frete que sai do seu bolso nesta venda. Se quem paga o frete é o comprador, deixe 0.",
+        "m-margem": "A parte do preço que você quer que sobre como lucro. O app calcula por qual preço anunciar para atingi-la.",
+        "d-nome": "Só para você identificar esta simulação. Não entra na conta.",
+        "d-preco": "O preço que você cobra hoje por este produto ou serviço, sem nenhum desconto.",
+        "d-custo": "Custo variável total de 1 unidade: produto, embalagem, impostos e taxas — tudo o que sai do seu bolso a cada venda.",
+        "d-desconto": "O desconto que o cliente pediu, em percentual. O app mostra se, com ele, a venda ainda deixa lucro.",
+        "g-nome": "Só para você identificar este cálculo. Não entra na conta.",
+        "g-preco": "O preço que você cobra (ou quer cobrar) por este produto ou serviço.",
+        "g-custo": "Custo total de 1 unidade: produto, embalagem, impostos e taxas — tudo o que sai do seu bolso a cada venda.",
+        "g-desejada": "A margem que você considera ideal para este item. Serve para o semáforo dizer se a sua margem atual está boa ou fraca.",
+        "e-fixos": "Custos fixos do mês: tudo o que você paga mesmo sem vender nada — aluguel, salários, contas e pró-labore.",
+        "e-preco": "O preço que você cobra por cada unidade vendida.",
+        "e-variavel": "Custo variável de 1 unidade: quanto você gasta a mais a cada venda — produto, embalagem, impostos e taxas.",
+        "t-lucro": "Quanto você quer que sobre de lucro no fim do mês, depois de pagar todos os custos do negócio.",
+        "t-fixos": "Custos fixos do mês: tudo o que você paga mesmo sem vender nada — aluguel, salários, contas e pró-labore.",
+        "t-preco": "Preço médio de venda. Se você vende vários itens, use uma média aproximada dos preços.",
+        "t-variavel": "Custo variável médio de cada venda: produto, embalagem, impostos e taxas.",
+        "t-dias": "Em quantos dias do mês você vende. Serve para transformar a meta do mês em meta por dia.",
+        "c-nome": "Só para você identificar esta simulação. Não entra na conta.",
+        "c-custo": "Custo total de 1 unidade, já incluindo produto, embalagem, impostos e taxas por venda.",
+        "c-desejada": "A margem que você considera ideal. Serve para o semáforo classificar cada cenário.",
+        "c-qtd": "Quantas vendas você espera fazer no mês. Serve para estimar o lucro total de cada cenário.",
+        "c-pa": "Um preço que você quer testar. Compare os três cenários lado a lado e veja qual dá o melhor resultado.",
+        "c-pb": "Um preço que você quer testar. Compare os três cenários lado a lado e veja qual dá o melhor resultado.",
+        "c-pc": "Um preço que você quer testar. Compare os três cenários lado a lado e veja qual dá o melhor resultado."
+      };
+      function attachHelp(lab, text){
+        if(!lab || lab.querySelector(".help-btn")) return;
+        var span = lab.querySelector("span");
+        if(!span) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "help-btn";
+        btn.textContent = "?";
+        btn.setAttribute("aria-label", "O que é este campo?");
+        btn.setAttribute("aria-expanded", "false");
+        var box = document.createElement("div");
+        box.className = "help-text";
+        box.textContent = text;
+        btn.addEventListener("click", function(ev){
+          ev.preventDefault();
+          ev.stopPropagation();
+          var open = box.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        span.appendChild(btn);
+        lab.appendChild(box);
+      }
+      (function wireFieldHelp(){
+        Object.keys(HELP).forEach(function(id){
+          var inp = $(id);
+          if(!inp) return;
+          var lab = inp.closest ? inp.closest("label") : null;
+          attachHelp(lab, HELP[id]);
+        });
+      })();
+
+      /* ================= Semáforo da lucratividade =================
+         Diagnóstico puramente matemático:
+         - margem real < 0            -> deficitário (vermelho)
+         - 0 <= margem < desejada     -> atenção (amarelo)
+         - margem >= desejada         -> adequado (verde)          */
+      function diagnostico(margemReal, margemDesejada){
+        if(margemReal < 0) return "vermelho";
+        if(margemReal < margemDesejada) return "amarelo";
+        return "verde";
+      }
+      var SF_TEXTO = {
+        vermelho: { titulo: "Preço deficitário", desc: "Venda abaixo dos custos: esse preço gera prejuízo a cada venda. Reveja custos ou aumente o preço." },
+        amarelo:  { titulo: "Preço de atenção",  desc: "Há lucro, mas ele está abaixo da margem desejada. Vale ajustar o preço ou reduzir custos." },
+        verde:    { titulo: "Preço adequado",   desc: "A margem desejada foi alcançada. Esse preço é saudável para o seu negócio." }
+      };
+      function semaforoHtml(nivel, margemReal, margemDesejada){
+        var t = SF_TEXTO[nivel];
+        return '<div class="semaforo ' + nivel + '"><div class="sf-head"><span class="dot"></span>' + t.titulo + '</div>' +
+          '<p>Margem real de ' + pct(margemReal) + ' contra ' + pct(margemDesejada) + ' desejados. ' + t.desc + '</p></div>';
+      }
+      function pillHtml(nivel){
+        return '<span class="pill ' + nivel + '"><span class="dot"></span>' + SF_TEXTO[nivel].titulo + '</span>';
+      }
+
+      /* ================= Estado (persistido no aparelho) ================= */
+      var historico = [];
+      var seq = 0;
+      try {
+        var salvo = JSON.parse(localStorage.getItem("precocerto360.v1") || "[]");
+        if (Array.isArray(salvo)) {
+          historico = salvo;
+          for (var i = 0; i < historico.length; i++) if (historico[i].id > seq) seq = historico[i].id;
+        }
+      } catch (e) { historico = []; seq = 0; }
+      function persistirHistorico(){
+        try { localStorage.setItem("precocerto360.v1", JSON.stringify(historico)); } catch (e) {}
+      }
+      var pendente = {}; // último resultado calculável por módulo, aguardando "Salvar"
+
+      function salvar(tipo, nome, precoRef, margem, desejada, nivel, dados){
+        seq += 1;
+        historico.unshift({
+          id: seq, tipo: tipo, nome: nome || "Sem nome", preco: precoRef,
+          margem: margem, desejada: desejada, nivel: nivel,
+          data: new Date(), dados: dados || {}
+        });
+        atualizarContadores();
+      }
+      function atualizarContadores(){
+        persistirHistorico();
+        $("heroCount").textContent = historico.length;
+        $("heroCountLabel").textContent = historico.length === 1 ? "precificação registrada" : "precificações registradas";
+        $("r-resumo").textContent = historico.length === 0
+          ? "Nenhuma precificação salva ainda."
+          : "Você tem " + historico.length + (historico.length === 1 ? " precificação salva" : " precificações salvas") + " neste aparelho.";
+        renderHistorico();
+        renderIndicadores();
+      }
+
+      /* ================= Navegação ================= */
+      var TABS = { home: "tab-home", produto: "tab-produto", historico: "tab-historico", indicadores: "tab-indicadores", conceitos: "tab-conceitos" };
+      function go(view){
+        var views = document.querySelectorAll(".view");
+        for(var i = 0; i < views.length; i++) views[i].classList.remove("active");
+        var alvo = $("view-" + view);
+        if(alvo) alvo.classList.add("active");
+        var tabs = document.querySelectorAll(".tabbar button");
+        for(var j = 0; j < tabs.length; j++) tabs[j].classList.remove("on");
+        if(TABS[view]) $(TABS[view]).classList.add("on");
+        window.scrollTo({ top: 0 });
+      }
+      document.addEventListener("click", function(ev){
+        var b = ev.target.closest ? ev.target.closest("[data-go]") : null;
+        if(b) go(b.getAttribute("data-go"));
+      });
+      $("btnPlano").addEventListener("click", function(){ flash("planoToast"); });
+
+      /* ================= PRODUTO =================
+         Preço = Custo / (1 - (impostos% + taxas% + margem%) / 100)  */
+      $("p-calc").addEventListener("click", function(){
+        var nome = raw("p-nome"), custo = num("p-custo"), margem = num("p-margem"),
+            imposto = num("p-imposto"), taxa = num("p-taxa"), praticado = num("p-praticado");
+        showErr("p-erro", "");
+        if(custo <= 0){ showErr("p-erro", "Informe o custo do produto para calcular."); return; }
+        var soma = imposto + taxa + margem;
+        if(soma >= 100){ showErr("p-erro", "A soma de impostos + taxas + margem precisa ser menor que 100%, senão não existe preço que cubra tudo."); return; }
+        var preco = custo / (1 - soma / 100);
+        var lucro = preco - custo - preco * (imposto + taxa) / 100;
+        var markup = (preco - custo) / custo * 100;
+        var precoMin = custo / (1 - (imposto + taxa) / 100); // sem lucro
+        $("p-preco").textContent = fmt(preco);
+        $("p-lucro-unit").textContent = "Lucro de " + fmt(lucro) + " por unidade vendida";
+        var linhas = [
+          ["Custo do produto", fmt(custo)],
+          ["Impostos + taxas sobre o preço", fmt(preco * (imposto + taxa) / 100)],
+          ["Lucro por unidade", fmt(lucro), lucro >= 0 ? "pos" : "neg"],
+          ["Margem sobre o preço", pct(margem)],
+          ["Markup sobre o custo", pct(markup)],
+          ["Preço mínimo sem prejuízo", fmt(precoMin)]
+        ];
+        var nivel, margemDiag = margem, rotuloDiag = "do preço sugerido";
+        if(praticado > 0){
+          var lucroPrat = praticado - custo - praticado * (imposto + taxa) / 100;
+          margemDiag = lucroPrat / praticado * 100;
+          nivel = diagnostico(margemDiag, margem);
+          linhas.push(["— Diagnóstico do preço que você pratica hoje —", ""]);
+          linhas.push(["Preço praticado hoje", fmt(praticado)]);
+          linhas.push(["Lucro por unidade hoje", fmt(lucroPrat), lucroPrat >= 0 ? "pos" : "neg"]);
+          linhas.push(["Margem real hoje", pct(margemDiag)]);
+          rotuloDiag = "do preço praticado";
+        } else {
+          nivel = diagnostico(margem, margem);
+        }
+        $("p-rows").innerHTML = rowsHtml(linhas);
+        $("p-semaforo").innerHTML = semaforoHtml(nivel, margemDiag, margem) +
+          '<p style="margin:8px 2px 0;color:var(--muted);font-size:.82rem;font-weight:600">Diagnóstico ' + rotuloDiag + ', calculado a partir dos seus custos.</p>';
+        $("p-result").classList.add("show");
+        pendente.produto = { nome: nome || "Produto sem nome", preco: preco, margem: margemDiag, desejada: margem, nivel: nivel,
+          dados: { custo: raw("p-custo"), margem: raw("p-margem"), imposto: raw("p-imposto"), taxa: raw("p-taxa"), praticado: raw("p-praticado") } };
+      });
+      $("p-save").addEventListener("click", function(){
+        if(!pendente.produto) return;
+        var r = pendente.produto;
+        salvar("Produto", r.nome, r.preco, r.margem, r.desejada, r.nivel, r.dados);
+        flash("p-toast");
+      });
+
+      /* ================= SERVIÇO =================
+         Valor/hora = (pró-labore + custos fixos) / horas produtivas no mês
+         Preço do serviço = valor/hora × horas + custos diretos, com margem:
+         Preço = base / (1 - margem/100)                                    */
+      $("s-calc").addEventListener("click", function(){
+        var nome = raw("s-nome"), salario = num("s-salario"), fixos = num("s-fixos"),
+            dias = num("s-dias"), horasDia = num("s-horasdia"), horasServ = num("s-horasserv"),
+            diretos = num("s-diretos"), margem = num("s-margem");
+        showErr("s-erro", "");
+        if(salario <= 0 && fixos <= 0){ showErr("s-erro", "Informe quanto quer ganhar por mês e/ou seus custos fixos."); return; }
+        if(dias <= 0 || horasDia <= 0){ showErr("s-erro", "Informe os dias trabalhados e as horas por dia."); return; }
+        if(horasServ <= 0){ showErr("s-erro", "Informe quantas horas o serviço a orçar leva."); return; }
+        if(margem >= 100){ showErr("s-erro", "A margem desejada precisa ser menor que 100%."); return; }
+        var horasMes = dias * horasDia;
+        var custoHora = (salario + fixos) / horasMes;
+        var base = custoHora * horasServ + diretos;
+        var preco = margem > 0 ? base / (1 - margem / 100) : base;
+        var lucro = preco - base;
+        var margemReal = preco > 0 ? lucro / preco * 100 : 0;
+        var nivel = diagnostico(margemReal, margem);
+        $("s-valorhora").textContent = fmt(custoHora) + "/h";
+        $("s-preco-serv").textContent = "Preço sugerido deste serviço: " + fmt(preco);
+        $("s-rows").innerHTML = rowsHtml([
+          ["Horas produtivas no mês", horasMes.toLocaleString("pt-BR") + " h"],
+          ["Custo mensal total (pró-labore + fixos)", fmt(salario + fixos)],
+          ["Custo da sua hora (sem lucro)", fmt(custoHora)],
+          ["Custo do serviço (horas + diretos)", fmt(base)],
+          ["Preço sugerido do serviço", fmt(preco)],
+          ["Lucro neste serviço", fmt(lucro), lucro >= 0 ? "pos" : "neg"],
+          ["Margem real", pct(margemReal)]
+        ]);
+        $("s-semaforo").innerHTML = semaforoHtml(nivel, margemReal, margem);
+        $("s-result").classList.add("show");
+        pendente.servico = { nome: nome || "Serviço sem nome", preco: preco, margem: margemReal, desejada: margem, nivel: nivel,
+          dados: { salario: raw("s-salario"), fixos: raw("s-fixos"), dias: raw("s-dias"), horasdia: raw("s-horasdia"), horasserv: raw("s-horasserv"), diretos: raw("s-diretos"), margem: raw("s-margem") } };
+      });
+      $("s-save").addEventListener("click", function(){
+        if(!pendente.servico) return;
+        var r = pendente.servico;
+        salvar("Serviço", r.nome, r.preco, r.margem, r.desejada, r.nivel, r.dados);
+        flash("s-toast");
+      });
+
+      /* ================= ALIMENTAÇÃO (ficha técnica) =================
+         Custo do ingrediente = preço do pacote × (qtd usada / qtd do pacote) */
+      function ingRow(){
+        var div = document.createElement("div");
+        div.className = "ing-row";
+        div.innerHTML =
+          '<label><span>Ingrediente</span><input type="text" class="i-nome" placeholder="Ex.: Farinha de trigo" /></label>' +
+          '<label><span>Qtd. usada (g, ml, un.)</span><input type="text" inputmode="decimal" class="i-usada" placeholder="0" /></label>' +
+          '<label><span>Preço do pacote (R$)</span><input type="text" inputmode="decimal" class="i-preco" placeholder="0,00" /></label>' +
+          '<label><span>Qtd. do pacote (mesma unid.)</span><input type="text" inputmode="decimal" class="i-pacote" placeholder="0" /></label>' +
+          '<button type="button" class="ing-del">Remover</button>';
+        div.querySelector(".ing-del").addEventListener("click", function(){ div.remove(); });
+        var labs = div.querySelectorAll("label");
+        attachHelp(labs[0], "Nome do ingrediente, só para identificar na ficha técnica da receita.");
+        attachHelp(labs[1], "Quantidade do ingrediente que vai na receita, na mesma unidade do pacote (gramas, ml ou unidades).");
+        attachHelp(labs[2], "Quanto você pagou pelo pacote inteiro deste ingrediente.");
+        attachHelp(labs[3], "Quantidade total que vem no pacote, na mesma unidade da quantidade usada. Exemplo: pacote de 1 kg = 1000 g.");
+        return div;
+      }
+      function parseLocal(v){
+        var n = parseFloat(String(v || "").trim().replace(/\./g, "").replace(",", "."));
+        return isNaN(n) ? 0 : n;
+      }
+      $("a-add").addEventListener("click", function(){ $("a-ings").appendChild(ingRow()); });
+      $("a-ings").appendChild(ingRow());
+      $("a-ings").appendChild(ingRow());
+
+      $("a-calc").addEventListener("click", function(){
+        var nome = raw("a-nome"), rendimento = num("a-rendimento"), outros = num("a-outros"),
+            margem = num("a-margem"), taxa = num("a-taxa");
+        showErr("a-erro", "");
+        if(rendimento <= 0){ showErr("a-erro", "Informe o rendimento da receita (quantas porções ela rende)."); return; }
+        if(taxa + margem >= 100){ showErr("a-erro", "A soma de impostos/taxas + margem precisa ser menor que 100%."); return; }
+        var linhasIng = [], custoIng = 0, validos = 0;
+        var rowsEls = $("a-ings").querySelectorAll(".ing-row");
+        for(var i = 0; i < rowsEls.length; i++){
+          var r = rowsEls[i];
+          var inome = r.querySelector(".i-nome").value.trim();
+          var usada = parseLocal(r.querySelector(".i-usada").value);
+          var precoP = parseLocal(r.querySelector(".i-preco").value);
+          var pacote = parseLocal(r.querySelector(".i-pacote").value);
+          if(!inome && usada === 0 && precoP === 0 && pacote === 0) continue;
+          if(pacote <= 0 || usada <= 0 || precoP <= 0){ showErr("a-erro", "Preencha quantidade usada, preço e tamanho do pacote de cada ingrediente (ou remova a linha)."); return; }
+          var c = precoP * (usada / pacote);
+          custoIng += c; validos++;
+          linhasIng.push([inome || "Ingrediente", fmt(c)]);
+        }
+        if(validos === 0){ showErr("a-erro", "Adicione pelo menos um ingrediente com valores preenchidos."); return; }
+        var custoReceita = custoIng + outros;
+        var custoPorcao = custoReceita / rendimento;
+        var preco = custoPorcao / (1 - (taxa + margem) / 100);
+        var lucroPorcao = preco - custoPorcao - preco * taxa / 100;
+        var foodCost = preco > 0 ? custoPorcao / preco * 100 : 0;
+        var nivel = diagnostico(margem, margem);
+        $("a-preco").textContent = fmt(preco);
+        $("a-custo-porcao").textContent = "Custo de " + fmt(custoPorcao) + " por porção";
+        var linhas = linhasIng.concat([
+          ["Outros custos da receita", fmt(outros)],
+          ["Custo total da receita", fmt(custoReceita)],
+          ["Custo por porção (" + rendimento.toLocaleString("pt-BR") + " porções)", fmt(custoPorcao)],
+          ["Lucro por porção", fmt(lucroPorcao), "pos"],
+          ["Food cost (custo ÷ preço)", pct(foodCost)],
+          ["Preço da receita inteira", fmt(preco * rendimento)]
+        ]);
+        $("a-rows").innerHTML = rowsHtml(linhas);
+        $("a-semaforo").innerHTML = semaforoHtml(nivel, margem, margem);
+        $("a-result").classList.add("show");
+        var dadosIng = [];
+        for(var j = 0; j < rowsEls.length; j++){
+          var rr = rowsEls[j];
+          if(rr.querySelector(".i-nome").value.trim() || rr.querySelector(".i-usada").value.trim()){
+            dadosIng.push({ nome: rr.querySelector(".i-nome").value, usada: rr.querySelector(".i-usada").value, preco: rr.querySelector(".i-preco").value, pacote: rr.querySelector(".i-pacote").value });
+          }
+        }
+        pendente.alimentacao = { nome: nome || "Receita sem nome", preco: preco, margem: margem, desejada: margem, nivel: nivel,
+          dados: { rendimento: raw("a-rendimento"), outros: raw("a-outros"), margem: raw("a-margem"), taxa: raw("a-taxa"), ings: dadosIng } };
+      });
+      $("a-save").addEventListener("click", function(){
+        if(!pendente.alimentacao) return;
+        var r = pendente.alimentacao;
+        salvar("Alimentação", r.nome, r.preco, r.margem, r.desejada, r.nivel, r.dados);
+        flash("a-toast");
+      });
+
+      /* ================= MARKETPLACE =================
+         Lucro = preço - comissão% - taxa fixa - frete - custo
+         Preço p/ margem desejada = (custo + taxa fixa + frete) / (1 - (comissão% + margem%)/100) */
+      $("m-calc").addEventListener("click", function(){
+        var nome = raw("m-nome"), custo = num("m-custo"), preco = num("m-preco"),
+            comissao = num("m-comissao"), taxaFixa = num("m-taxafixa"), frete = num("m-frete"),
+            margem = num("m-margem");
+        showErr("m-erro", "");
+        if(custo <= 0){ showErr("m-erro", "Informe o custo do produto."); return; }
+        if(preco <= 0){ showErr("m-erro", "Informe o preço anunciado."); return; }
+        var comissaoValor = preco * comissao / 100;
+        var liquido = preco - comissaoValor - taxaFixa - frete;
+        var lucro = liquido - custo;
+        var margemReal = lucro / preco * 100;
+        var nivel = diagnostico(margemReal, margem);
+        var denominador = 1 - (comissao + margem) / 100;
+        var precoIdeal = denominador > 0 ? (custo + taxaFixa + frete) / denominador : 0;
+        $("m-lucro").textContent = fmt(lucro);
+        $("m-preco-ideal").textContent = precoIdeal > 0
+          ? "Para lucrar " + pct(margem, 0) + ", anuncie por " + fmt(precoIdeal)
+          : "Comissão + margem somam 100% ou mais: ajuste os percentuais.";
+        $("m-rows").innerHTML = rowsHtml([
+          ["Preço anunciado", fmt(preco)],
+          ["Comissão da plataforma (" + pct(comissao, 0) + ")", "− " + fmt(comissaoValor), "neg"],
+          ["Taxa fixa", "− " + fmt(taxaFixa), "neg"],
+          ["Frete pago por você", "− " + fmt(frete), "neg"],
+          ["Você recebe da plataforma", fmt(liquido)],
+          ["Custo do produto", "− " + fmt(custo), "neg"],
+          ["Lucro por venda", fmt(lucro), lucro >= 0 ? "pos" : "neg"],
+          ["Margem real sobre o preço", pct(margemReal)]
+        ]);
+        $("m-semaforo").innerHTML = semaforoHtml(nivel, margemReal, margem);
+        $("m-result").classList.add("show");
+        pendente.marketplace = { nome: nome || "Produto sem nome", preco: preco, margem: margemReal, desejada: margem, nivel: nivel,
+          dados: { custo: raw("m-custo"), preco: raw("m-preco"), comissao: raw("m-comissao"), taxafixa: raw("m-taxafixa"), frete: raw("m-frete"), margem: raw("m-margem") } };
+      });
+      $("m-save").addEventListener("click", function(){
+        if(!pendente.marketplace) return;
+        var r = pendente.marketplace;
+        salvar("Marketplace", r.nome, r.preco, r.margem, r.desejada, r.nivel, r.dados);
+        flash("m-toast");
+      });
+
+      /* ================= DESCONTO =================
+         Desconto máximo sem prejuízo = (1 - custo/preço) × 100 */
+      $("d-calc").addEventListener("click", function(){
+        var preco = num("d-preco"), custo = num("d-custo"), desc = num("d-desconto");
+        showErr("d-erro", "");
+        if(preco <= 0){ showErr("d-erro", "Informe o preço de venda atual."); return; }
+        if(custo <= 0){ showErr("d-erro", "Informe o custo total por unidade."); return; }
+        if(custo >= preco){ showErr("d-erro", "Seu custo já é maior ou igual ao preço: qualquer desconto aumenta o prejuízo. Reveja o preço base."); }
+        var descMax = Math.max(0, (1 - custo / preco) * 100);
+        var precoDesc = preco * (1 - desc / 100);
+        var lucroDesc = precoDesc - custo;
+        var margemDesc = precoDesc > 0 ? lucroDesc / precoDesc * 100 : 0;
+        var margemAtual = (preco - custo) / preco * 100;
+        var nivel = diagnostico(margemDesc, margemAtual);
+        $("d-max").textContent = pct(descMax);
+        $("d-max-preco").textContent = "Equivale a vender por " + fmt(custo) + " — lucro zero, sem prejuízo";
+        $("d-rows").innerHTML = rowsHtml([
+          ["Preço atual", fmt(preco)],
+          ["Margem atual (sem desconto)", pct(margemAtual)],
+          ["Preço com " + pct(desc, 0) + " de desconto", fmt(precoDesc)],
+          ["Lucro com esse desconto", fmt(lucroDesc), lucroDesc >= 0 ? "pos" : "neg"],
+          ["Margem com esse desconto", pct(margemDesc)]
+        ]);
+        $("d-semaforo").innerHTML = semaforoHtml(nivel, margemDesc, margemAtual) +
+          '<p style="margin:8px 2px 0;color:var(--muted);font-size:.82rem;font-weight:600">Diagnóstico do preço já com o desconto aplicado, comparado à sua margem atual sem desconto.</p>';
+        $("d-result").classList.add("show");
+      });
+
+      /* ================= MARGEM E MARKUP =================
+         Margem = lucro / preço · Markup = lucro / custo */
+      $("g-calc").addEventListener("click", function(){
+        var preco = num("g-preco"), custo = num("g-custo"), desejada = num("g-desejada");
+        showErr("g-erro", "");
+        if(preco <= 0){ showErr("g-erro", "Informe o preço de venda."); return; }
+        if(custo <= 0){ showErr("g-erro", "Informe o custo total por unidade."); return; }
+        var lucro = preco - custo;
+        var margem = lucro / preco * 100;
+        var markup = lucro / custo * 100;
+        var precoAlvo = desejada > 0 && desejada < 100 ? custo / (1 - desejada / 100) : 0;
+        var nivel = diagnostico(margem, desejada);
+        $("g-margem").textContent = pct(margem);
+        $("g-lucro").textContent = "Lucro de " + fmt(lucro) + " por unidade";
+        var linhas = [
+          ["Preço de venda", fmt(preco)],
+          ["Custo total", fmt(custo)],
+          ["Lucro por unidade", fmt(lucro), lucro >= 0 ? "pos" : "neg"],
+          ["Margem (lucro ÷ preço)", pct(margem)],
+          ["Markup (lucro ÷ custo)", pct(markup)]
+        ];
+        if(precoAlvo > 0) linhas.push(["Preço para margem de " + pct(desejada, 0), fmt(precoAlvo)]);
+        $("g-rows").innerHTML = rowsHtml(linhas);
+        $("g-semaforo").innerHTML = semaforoHtml(nivel, margem, desejada);
+        $("g-result").classList.add("show");
+      });
+
+      /* ================= PONTO DE EQUILÍBRIO =================
+         PE (unidades) = custos fixos / (preço - custo variável) */
+      $("e-calc").addEventListener("click", function(){
+        var fixos = num("e-fixos"), preco = num("e-preco"), variavel = num("e-variavel");
+        showErr("e-erro", "");
+        if(fixos <= 0){ showErr("e-erro", "Informe seus custos fixos mensais."); return; }
+        if(preco <= 0){ showErr("e-erro", "Informe o preço de venda por unidade."); return; }
+        var contribuicao = preco - variavel;
+        if(contribuicao <= 0){ showErr("e-erro", "O preço não cobre nem o custo variável de cada unidade — assim, vender mais só aumenta o prejuízo. Aumente o preço ou reduza o custo variável."); return; }
+        var unidades = Math.ceil(fixos / contribuicao);
+        var faturamento = unidades * preco;
+        $("e-unidades").textContent = unidades.toLocaleString("pt-BR") + " vendas";
+        $("e-faturamento").textContent = "Faturamento de equilíbrio: " + fmt(faturamento) + " por mês";
+        $("e-rows").innerHTML = rowsHtml([
+          ["Custos fixos mensais", fmt(fixos)],
+          ["Margem de contribuição por venda", fmt(contribuicao), "pos"],
+          ["Margem de contribuição (%)", pct(contribuicao / preco * 100)],
+          ["Vendas mínimas no mês", unidades.toLocaleString("pt-BR")],
+          ["Média por dia (30 dias)", Math.ceil(unidades / 30).toLocaleString("pt-BR") + " vendas/dia"]
+        ]);
+        $("e-result").classList.add("show");
+      });
+
+      /* ================= METAS =================
+         Vendas necessárias = (custos fixos + lucro desejado) / margem de contribuição */
+      $("t-calc").addEventListener("click", function(){
+        var lucroMeta = num("t-lucro"), fixos = num("t-fixos"), preco = num("t-preco"),
+            variavel = num("t-variavel"), dias = num("t-dias") || 22;
+        showErr("t-erro", "");
+        if(lucroMeta <= 0){ showErr("t-erro", "Informe o lucro que você quer alcançar no mês."); return; }
+        if(preco <= 0){ showErr("t-erro", "Informe o preço médio de venda."); return; }
+        var contribuicao = preco - variavel;
+        if(contribuicao <= 0){ showErr("t-erro", "O preço médio não cobre o custo variável médio. Ajuste preço ou custos antes de planejar a meta."); return; }
+        var vendas = Math.ceil((fixos + lucroMeta) / contribuicao);
+        var faturamento = vendas * preco;
+        var porDia = Math.ceil(vendas / dias);
+        $("t-faturamento").textContent = fmt(faturamento);
+        $("t-vendas").textContent = vendas.toLocaleString("pt-BR") + " vendas no mês · " + porDia.toLocaleString("pt-BR") + " por dia de venda";
+        $("t-rows").innerHTML = rowsHtml([
+          ["Lucro desejado", fmt(lucroMeta)],
+          ["Custos fixos a cobrir", fmt(fixos)],
+          ["Margem de contribuição por venda", fmt(contribuicao), "pos"],
+          ["Vendas necessárias no mês", vendas.toLocaleString("pt-BR")],
+          ["Faturamento por dia de venda", fmt(faturamento / dias)]
+        ]);
+        $("t-result").classList.add("show");
+      });
+
+      /* ================= SIMULAÇÕES (cenários) ================= */
+      $("c-calc").addEventListener("click", function(){
+        var custo = num("c-custo"), desejada = num("c-desejada"), qtd = num("c-qtd");
+        var precos = [num("c-pa"), num("c-pb"), num("c-pc")];
+        var nomes = ["Cenário A", "Cenário B", "Cenário C"];
+        showErr("c-erro", "");
+        if(custo <= 0){ showErr("c-erro", "Informe o custo total por unidade."); return; }
+        var algum = precos.some(function(p){ return p > 0; });
+        if(!algum){ showErr("c-erro", "Informe pelo menos um preço de cenário."); return; }
+        var html = "";
+        for(var i = 0; i < 3; i++){
+          var p = precos[i];
+          if(p <= 0){ html += '<div class="scen-card"><h4>' + nomes[i] + '</h4><p style="color:var(--muted);font-weight:600;margin:6px 0 0">Preço não informado.</p></div>'; continue; }
+          var lucro = p - custo;
+          var margem = lucro / p * 100;
+          var nivel = diagnostico(margem, desejada);
+          html += '<div class="scen-card"><h4>' + nomes[i] + '</h4><div class="p">' + fmt(p) + '</div>' +
+            '<div class="rows">' +
+            '<div class="row"><span>Lucro por venda</span><b class="' + (lucro >= 0 ? "pos" : "neg") + '">' + fmt(lucro) + '</b></div>' +
+            '<div class="row"><span>Margem</span><b>' + pct(margem) + '</b></div>' +
+            '<div class="row"><span>Markup</span><b>' + pct(lucro / custo * 100) + '</b></div>' +
+            (qtd > 0 ? '<div class="row"><span>Lucro no mês (' + qtd.toLocaleString("pt-BR") + ' vendas)</span><b class="' + (lucro >= 0 ? "pos" : "neg") + '">' + fmt(lucro * qtd) + '</b></div>' : '') +
+            '</div>' + pillHtml(nivel) + '</div>';
+        }
+        $("c-scen").innerHTML = html;
+        $("c-result").classList.add("show");
+      });
+
+      /* ================= HISTÓRICO ================= */
+      function dataFmt(d){
+        if (!(d instanceof Date)) d = new Date(d);
+        return d.toLocaleDateString("pt-BR") + " · " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      }
+      function renderHistorico(){
+        var filtro = $("h-filtro").value;
+        var lista = $("h-lista");
+        var itens = historico.filter(function(h){ return !filtro || h.tipo === filtro; });
+        if(historico.length === 0){
+          lista.innerHTML = '<div class="empty"><b>Nenhuma precificação ainda</b>Use qualquer ferramenta de cálculo e toque em "Salvar nas minhas precificações" para montar seu histórico.</div>';
+          return;
+        }
+        if(itens.length === 0){
+          lista.innerHTML = '<div class="empty"><b>Nada neste filtro</b>Você ainda não salvou precificações deste tipo.</div>';
+          return;
+        }
+        lista.innerHTML = itens.map(function(h){
+          return '<article class="hist-item"><div class="hist-top"><div><span class="tipo">' + h.tipo + '</span><b>' + escapeHtml(h.nome) + '</b></div>' +
+            '<div class="preco">' + fmt(h.preco) + '</div></div>' +
+            '<div class="hist-meta"><span>Margem: ' + pct(h.margem) + '</span><span>Desejada: ' + pct(h.desejada) + '</span><span>' + dataFmt(h.data) + '</span></div>' +
+            pillHtml(h.nivel) +
+            '<div class="hist-actions"><button class="btn-mini" data-recalc="' + h.id + '" type="button">Recalcular / atualizar</button>' +
+            '<button class="btn-del" data-del="' + h.id + '" type="button">Excluir</button></div></article>';
+        }).join("");
+      }
+      function escapeHtml(s){
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      $("h-filtro").addEventListener("change", renderHistorico);
+      $("h-lista").addEventListener("click", function(ev){
+        var del = ev.target.closest ? ev.target.closest("[data-del]") : null;
+        var rec = ev.target.closest ? ev.target.closest("[data-recalc]") : null;
+        if(del){
+          var id = parseInt(del.getAttribute("data-del"), 10);
+          historico = historico.filter(function(h){ return h.id !== id; });
+          atualizarContadores();
+          return;
+        }
+        if(rec){
+          var idr = parseInt(rec.getAttribute("data-recalc"), 10);
+          var item = null;
+          for(var i = 0; i < historico.length; i++) if(historico[i].id === idr) item = historico[i];
+          if(item) recalcular(item);
+        }
+      });
+      function setVal(id, v){ var el = $(id); if(el && v != null) el.value = v; }
+      function recalcular(item){
+        var d = item.dados || {};
+        if(item.tipo === "Produto"){
+          setVal("p-nome", item.nome); setVal("p-custo", d.custo); setVal("p-margem", d.margem);
+          setVal("p-imposto", d.imposto); setVal("p-taxa", d.taxa); setVal("p-praticado", d.praticado);
+          go("produto"); $("p-calc").click();
+        } else if(item.tipo === "Serviço"){
+          setVal("s-nome", item.nome); setVal("s-salario", d.salario); setVal("s-fixos", d.fixos);
+          setVal("s-dias", d.dias); setVal("s-horasdia", d.horasdia); setVal("s-horasserv", d.horasserv);
+          setVal("s-diretos", d.diretos); setVal("s-margem", d.margem);
+          go("servico"); $("s-calc").click();
+        } else if(item.tipo === "Alimentação"){
+          setVal("a-nome", item.nome); setVal("a-rendimento", d.rendimento); setVal("a-outros", d.outros);
+          setVal("a-margem", d.margem); setVal("a-taxa", d.taxa);
+          var box = $("a-ings"); box.innerHTML = "";
+          var ings = d.ings && d.ings.length ? d.ings : [{}];
+          ings.forEach(function(ing){
+            var row = ingRow();
+            row.querySelector(".i-nome").value = ing.nome || "";
+            row.querySelector(".i-usada").value = ing.usada || "";
+            row.querySelector(".i-preco").value = ing.preco || "";
+            row.querySelector(".i-pacote").value = ing.pacote || "";
+            box.appendChild(row);
+          });
+          go("alimentacao"); $("a-calc").click();
+        } else if(item.tipo === "Marketplace"){
+          setVal("m-nome", item.nome); setVal("m-custo", d.custo); setVal("m-preco", d.preco);
+          setVal("m-comissao", d.comissao); setVal("m-taxafixa", d.taxafixa); setVal("m-frete", d.frete); setVal("m-margem", d.margem);
+          go("marketplace"); $("m-calc").click();
+        }
+      }
+
+      /* ================= INDICADORES ================= */
+      function renderIndicadores(){
+        var box = $("i-conteudo");
+        if(historico.length === 0){
+          box.innerHTML = '<div class="empty"><b>Sem dados por enquanto</b>Os indicadores aparecem aqui assim que você salvar a primeira precificação.</div>';
+          return;
+        }
+        var n = historico.length;
+        var somaMargem = 0, somaPreco = 0, verdes = 0, amarelos = 0, vermelhos = 0;
+        var porTipo = {};
+        historico.forEach(function(h){
+          somaMargem += h.margem; somaPreco += h.preco;
+          if(h.nivel === "verde") verdes++; else if(h.nivel === "amarelo") amarelos++; else vermelhos++;
+          porTipo[h.tipo] = (porTipo[h.tipo] || 0) + 1;
+        });
+        function bar(rotulo, qtd, cor){
+          var p = n ? Math.round(qtd / n * 100) : 0;
+          return '<div class="bar-row"><span>' + rotulo + '</span><div class="bar"><i style="width:' + p + '%;background:' + cor + '"></i></div><span>' + qtd + '</span></div>';
+        }
+        var tiposHtml = Object.keys(porTipo).map(function(t){
+          return '<div class="row"><span>' + t + '</span><b>' + porTipo[t] + (porTipo[t] === 1 ? " precificação" : " precificações") + '</b></div>';
+        }).join("");
+        box.innerHTML =
+          '<div class="stat-grid">' +
+          '<div class="stat"><span>Precificações</span><b>' + n + '</b></div>' +
+          '<div class="stat"><span>Margem média</span><b>' + pct(somaMargem / n) + '</b></div>' +
+          '<div class="stat"><span>Preço médio</span><b>' + fmt(somaPreco / n) + '</b></div>' +
+          '<div class="stat"><span>Preços adequados</span><b>' + pct(n ? verdes / n * 100 : 0, 0) + '</b></div>' +
+          '</div>' +
+          '<div class="card" style="margin-top:16px"><h3>Semáforo das suas precificações</h3>' +
+          bar("Adequado", verdes, "var(--green-dot)") + bar("Atenção", amarelos, "var(--amber-dot)") + bar("Deficitário", vermelhos, "var(--red)") +
+          '</div>' +
+          '<div class="card"><h3>Por tipo de cálculo</h3><div class="rows">' + tiposHtml + '</div></div>';
+      }
+
+      /* ================= RELATÓRIO (download p/ salvar em PDF) ================= */
+      $("r-gerar").addEventListener("click", function(){
+        if(historico.length === 0){
+          $("r-resumo").textContent = "Salve pelo menos uma precificação antes de gerar o relatório.";
+          return;
+        }
+        var linhas = historico.map(function(h){
+          return "<tr><td>" + dataFmt(h.data) + "</td><td>" + escapeHtml(h.tipo) + "</td><td>" + escapeHtml(h.nome) + "</td><td>" +
+            fmt(h.preco) + "</td><td>" + pct(h.margem) + "</td><td>" + pct(h.desejada) + "</td><td>" + SF_TEXTO[h.nivel].titulo + "</td></tr>";
+        }).join("");
+        var somaM = historico.reduce(function(a, h){ return a + h.margem; }, 0);
+        var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório — Preço Certo 360</title>' +
+          '<style>body{font-family:Arial,sans-serif;color:#12291f;margin:32px}h1{color:#0a2540}h2{color:#0a7c5f;margin-top:28px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5d1;padding:8px;text-align:left;font-size:14px}th{background:#e3f2ec}.muted{color:#5a6f66}</style></head><body>' +
+          '<h1>Preço Certo 360 — Relatório de precificações</h1>' +
+          '<p class="muted">Gerado em ' + dataFmt(new Date()) + ' · ' + historico.length + ' precificações · Margem média de ' + pct(somaM / historico.length) + '</p>' +
+          '<h2>Precificações salvas</h2><table><thead><tr><th>Data</th><th>Tipo</th><th>Nome</th><th>Preço</th><th>Margem real</th><th>Margem desejada</th><th>Diagnóstico</th></tr></thead><tbody>' +
+          linhas + '</tbody></table>' +
+          '<p class="muted">Semáforo da lucratividade: diagnóstico matemático do preço a partir dos custos e da margem desejada informados em cada cálculo.</p>' +
+          '</body></html>';
+        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "relatorio-preco-certo-360.html";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        flash("r-toast");
+      });
+
+      /* Estado inicial: vazio */
+      atualizarContadores();
+    </script>
+  </body>
+</html>

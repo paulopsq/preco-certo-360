@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Preço Certo 360</string>
+    <string name="offline_title">Não foi possível carregar</string>
+    <string name="offline_message">Não foi possível abrir o Preço Certo 360. Tente novamente.</string>
+    <string name="offline_retry">Tentar novamente</string>
+</resources>
